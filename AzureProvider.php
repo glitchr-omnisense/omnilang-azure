@@ -126,7 +126,7 @@ final class AzureProvider implements TranslatorInterface, DetectorInterface, Doc
         $all = $data?->data('translation');
         foreach ($all?->keys() ?? [] as $code) {
             if (null !== $language = Language::tryOf((string) $code)) {
-                $languages[] = new SupportedLanguage($language, $all?->string($code.'.name'));
+                $languages[] = new SupportedLanguage($language, $all->string($code.'.name'));
             }
         }
 
